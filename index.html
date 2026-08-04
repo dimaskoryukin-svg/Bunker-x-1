@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunker-X — мультиплеерная игра</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <div class="logo"><span>BUNKER</span><b>-X</b></div>
+    <div class="status"><i></i> СЕРВЕР АКТИВЕН</div>
+  </header>
+
+  <main>
+    <section id="welcome" class="screen active">
+      <div class="hero-copy">
+        <p class="eyebrow">МУЛЬТИПЛЕЕРНАЯ ИГРА НА ВЫЖИВАНИЕ</p>
+        <h1>КТО ДОСТОИН<br><span>ПОПАСТЬ В БУНКЕР?</span></h1>
+        <p class="lead">Создай закрытую комнату, отправь код друзьям и получи случайного персонажа. У каждого игрока — своя профессия, здоровье, багаж и тайна.</p>
+      </div>
+
+      <div class="entry-panel glass">
+        <label>ТВОЁ ИМЯ</label>
+        <input id="playerName" maxlength="24" placeholder="Например: Алекс" autocomplete="off" />
+        <button id="createBtn" class="primary">СОЗДАТЬ ИГРУ</button>
+        <div class="divider"><span>ИЛИ</span></div>
+        <label>КОД КОМНАТЫ</label>
+        <input id="roomCode" maxlength="6" placeholder="XXXXXX" autocomplete="off" />
+        <button id="joinBtn" class="secondary">ПОДКЛЮЧИТЬСЯ</button>
+        <p id="entryError" class="error"></p>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen">
+      <div class="room-head">
+        <div>
+          <p class="eyebrow">КОМНАТА ОЖИДАНИЯ</p>
+          <h2>КОД: <button id="copyCode" class="code">------</button></h2>
+          <p class="muted">Нажми на код, чтобы скопировать</p>
+        </div>
+        <div class="counter"><strong id="playerCount">0</strong><span>игроков</span></div>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="glass players-box">
+          <h3>УЧАСТНИКИ</h3>
+          <div id="playersList" class="players-list"></div>
+        </div>
+        <div class="glass rules-box">
+          <h3>КАК ИГРАТЬ</h3>
+          <p>1. Пригласи игроков по коду комнаты.</p>
+          <p>2. Ведущий запускает игру.</p>
+          <p>3. Каждый получает уникальную случайную карточку.</p>
+          <p>4. Обсуждайте характеристики и решайте, кто останется в бункере.</p>
+          <button id="startBtn" class="primary hidden">НАЧАТЬ ИГРУ</button>
+          <p id="lobbyHint" class="muted">Ожидаем запуска ведущим…</p>
+          <p id="lobbyError" class="error"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-head">
+        <div>
+          <p class="eyebrow">КАТАСТРОФА</p>
+          <h2 id="catastropheTitle">Неизвестно</h2>
+        </div>
+        <div class="room-mini">КОМНАТА <b id="gameCode">------</b></div>
+      </div>
+
+      <div class="catastrophe glass danger">
+        <p id="catastropheDescription"></p>
+        <div><b>УСЛОВИЯ БУНКЕРА:</b> <span id="bunkerDescription"></span></div>
+      </div>
+
+      <div class="game-grid">
+        <article class="character-card">
+          <div class="card-top"><span>ЛИЧНОЕ ДОСЬЕ</span><b id="cardNumber">#0000</b></div>
+          <div class="identity">
+            <div class="avatar">?</div>
+            <div><small>ПЕРСОНАЖ</small><h3 id="charIdentity">—</h3></div>
+          </div>
+          <div id="characterFields" class="character-fields"></div>
+          <p class="private-note">Эту карточку видишь только ты</p>
+        </article>
+
+        <aside class="glass game-side">
+          <h3>ИГРОКИ В БУНКЕРЕ</h3>
+          <div id="gamePlayers" class="players-list compact"></div>
+          <button id="restartBtn" class="secondary hidden">НОВАЯ РАЗДАЧА</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
